@@ -212,6 +212,19 @@
 <h2>LET’S<br>CONNECT.</h2>
 <p id="contact-name">
 </p>
+<form id="recruiter-connect" class="recruiter-connect" action="https://formspree.io/f/mdezoezr" method="POST" aria-describedby="connect-privacy">
+<h3>Recruiter Connect</h3>
+<p class="connect-intro">Have an opportunity in mind? Leave your email and I’ll get in touch.</p>
+<label for="connect-email">Work email <span class="connect-required">*</span></label>
+<input id="connect-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" maxlength="254" required>
+<label for="connect-message">Message or opportunity <span class="connect-optional">(optional)</span></label>
+<textarea id="connect-message" name="message" rows="2" maxlength="1500" placeholder="A role, a question, or a quick introduction"></textarea>
+<input type="hidden" name="_subject" value="New portfolio recruiter inquiry">
+<div hidden><label>Leave blank <input name="_gotcha" type="text" tabindex="-1" autocomplete="off"></label></div>
+<button type="submit" id="connect-submit" class="primary">Let's Connect</button>
+<p id="connect-privacy" class="connect-privacy">Your email and message will be sent to Shamanth via Formspree for follow-up. This form is optional.</p>
+<p id="connect-status" class="connect-status" role="status" aria-live="polite"></p>
+</form>
 <div id="contact-links" class="actions">
 </div>
 <div class="actions">

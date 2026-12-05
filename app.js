@@ -47,6 +47,15 @@
   (c.credentials||[]).forEach(m=>{if(safeUrl(m.url))$('credential-list').append(link(m.title+' ↗',m.url,''))});
   if(!(c.milestones||[]).length&&!(c.credentials||[]).length)$('moments').hidden=true;
   const contacts=[['WhatsApp',c.links?.whatsapp],['Email',c.email?'mailto:'+c.email:''],['Instagram',c.links?.instagram],['LinkedIn',c.links?.linkedin],['GitHub',c.links?.github]];contacts.forEach(([name,url])=>{if(safeUrl(url))$('contact-links').append(link(name+' ↗',url))});
+  const connectForm=$('recruiter-connect');
+  if(connectForm&&typeof fetch==='function')connectForm.addEventListener('submit',async e=>{
+    e.preventDefault();if(!connectForm.checkValidity()){connectForm.reportValidity();return}
+    const btn=$('connect-submit'),status=$('connect-status');if(btn.disabled)return;
+    const payload=new FormData(connectForm);btn.disabled=true;btn.textContent='Sending…';status.textContent='';status.dataset.state='';
+    try{const response=await fetch(connectForm.action,{method:'POST',body:payload,headers:{Accept:'application/json'}});if(!response.ok)throw new Error('Submission not accepted');const result=await response.json();if(result.ok===false||result.errors?.length)throw new Error('Submission not accepted');connectForm.reset();status.dataset.state='success';status.textContent='Thank you! Your message was sent. I’ll be in touch.'}
+    catch{status.dataset.state='error';status.textContent='I couldn’t confirm delivery. Please try again or use the email or LinkedIn links below.'}
+    finally{btn.disabled=false;btn.textContent="Let's Connect"}
+  });
   const chapters=[['about','About Me'],['services','Expertise'],['work','Case Studies'],['journey','Career Journey'],['moments','Results & Credentials'],['contact','Connect']];chapters.filter(([id])=>!$(id).hidden).forEach(([id,name],i)=>{const a=make('a');a.href='#'+id;a.dataset.section=id;a.append(make('span','EPISODE '+String(i+1).padStart(2,'0')),make('b',name));$('chapter-links').append(a)});
   const open=$('opening'),profiles=$('profiles');let opener;
   function stage(which){document.querySelectorAll('header,main,footer').forEach(el=>el.inert=which!=='home');open.hidden=which!=='opening';profiles.hidden=which!=='profiles';document.body.style.overflow=which==='home'?'':'hidden';if(which==='profiles')profiles.querySelector('button').focus()}
