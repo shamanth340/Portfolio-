@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A cinematic personal portfolio">
+<meta name="theme-color" content="#08090d">
+<title>The H Portfolio | Community Template</title>
+<link rel="stylesheet" href="styles.css">
+<script src="portfolio.config.js" defer>
+</script>
+<script src="app.js" defer>
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div id="cursor" aria-hidden="true">
+</div>
+<div id="opening" role="dialog" aria-label="Opening titles">
+<button class="skip-intro" type="button">Skip intro</button>
+<div class="studio">A PERSONAL PORTFOLIO</div>
+<div class="opening-title">
+<h1>
+</h1>
+<p>THE QUALITY JOURNEY</p>
+</div>
+<img alt="">
+<button type="button" class="play-start primary">▶ PLAY</button>
+</div>
+<div id="profiles" role="dialog" aria-label="Choose your view" hidden>
+<h2>What brings you here?</h2>
+<p>Recruiting for quality assurance or ITSM? Start with my professional profile.</p>
+<div class="profile-grid">
+<button data-profile="recruiter" class="featured-profile">
+<span>R</span>
+<b>Recruiters &amp; Hiring Managers</b>
+</button>
+<button data-profile="main">
+<span>▶</span>
+<b>Explore Everything</b>
+</button>
+<button data-profile="developer">
+<span>⌘</span>
+<b>Explore My Work</b>
+</button>
+<button data-profile="creative">
+<span>✦</span>
+<b>Explore My Expertise</b>
+</button>
+</div>
+</div>
+<header>
+<a href="#top" class="logo">
+<b>▶</b> PORTFOLIO</a>
+<nav aria-label="Sections">
+<a href="#profile">Profile</a>
+<a href="#journey">Experience</a>
+<a href="#work">Results</a>
+<a href="#skills-section">Expertise</a>
+<a href="#about">About</a>
+<a href="#contact">Contact</a>
+</nav>
+<button id="menu-toggle" type="button" aria-expanded="false" aria-label="Toggle navigation">☰</button>
+</header>
+<main id="main">
+<section class="hero" id="top">
+<div class="atmosphere" aria-hidden="true">
+</div>
+<div class="hero-art">
+<img id="hero-photo" alt="">
+</div>
+<div class="hero-copy">
+<span class="eyebrow">A PERSONAL PORTFOLIO</span>
+<h1 id="hero-name">
+</h1>
+<div class="series-label">THE QUALITY JOURNEY</div>
+<div class="meta">
+<span id="hero-role">
+</span>
+<span id="hero-location">
+</span>
+<span class="availability">● Open to Work</span>
+</div>
+<p id="hero-intro">
+</p>
+<div class="quick-results" aria-label="Professional highlights">
+<div><strong>5 years</strong><span>ITSM experience</span></div>
+<div><strong>90% → 96%</strong><span>Quality score</span></div>
+<div><strong>400</strong><span>Monthly audits</span></div>
+</div>
+<div class="actions">
+<a id="hero-resume-link" class="button primary" hidden>View Resume</a>
+<a class="button glass" href="#contact">Contact Me</a>
+<button id="play-intro" class="primary" type="button">▶ Play Intro</button>
+</div>
+</div>
+<div class="floating-chip">
+<span>OPEN TO OPPORTUNITIES</span>
+<b id="floating-role"></b>
+</div>
+</section>
+<div class="continue gutter">
+<span class="eyebrow">CONTINUE EXPLORING</span>
+<div id="chapter-links">
+</div>
+</div>
+<div id="sections">
+<section id="about" class="gutter chapter">
+<div class="section-label">BACKGROUND</div>
+<h2>About Me</h2>
+<div class="about-grid">
+<div class="portrait-frame tilt">
+<img id="about-photo" alt="">
+</div>
+<div>
+<p id="about-copy" class="story-copy">
+</p>
+<div id="skills" class="chips">
+</div>
+<a id="resume-link" class="button glass" hidden>View Resume ↗</a>
+</div>
+</div>
+</section>
+<section id="services" class="gutter chapter">
+<div class="section-label">LET'S BUILD</div>
+<h2>What I Can Do</h2>
+<div id="service-grid" class="service-grid">
+</div>
+</section>
+<section id="work" class="chapter">
+<div class="gutter">
+<div class="section-label">SELECTED WORK</div>
+<h2>Case Studies</h2>
+<p class="hint">Explore real professional achievements and the work behind them.</p>
+</div>
+<div class="rail-controls gutter">
+<button data-rail="-1" aria-label="Scroll projects left">←</button>
+<button data-rail="1" aria-label="Scroll projects right">→</button>
+</div>
+<div id="project-rail" class="project-rail gutter">
+</div>
+</section>
+<section id="skills-section" class="gutter chapter">
+<div class="section-label">TECHNICAL CAPABILITIES</div>
+<h2>Skills &amp; Toolkit</h2>
+<div id="toolkit-grid" class="service-grid">
+</div>
+</section>
+<section id="profile" class="gutter chapter">
+<div class="section-label">PROFILE &amp; EXPERIENCE</div>
+<h2>Recruiter Overview</h2>
+<p class="recruiter-lead">Five years of progressive experience at HCLTech, spanning frontline support, technical support, SME and quality assurance.</p>
+<div class="quick-results recruiter-results" aria-label="Selected outcomes">
+<div><strong>90% → 96%</strong><span>Quality score</span></div>
+<div><strong>88% → 94%</strong><span>Customer satisfaction</span></div>
+<div><strong>15%</strong><span>Fewer repeat escalations</span></div>
+</div>
+<div class="actions recruiter-actions">
+<a id="profile-resume-link" class="button primary" hidden>View Resume</a>
+<a class="button glass" href="#journey">Career History</a>
+<a class="button glass" href="#contact">Contact Me</a>
+</div>
+<div class="resume-grid">
+<article class="resume-sheet">
+<h3 id="resume-name">
+</h3>
+<div class="resume-columns">
+<div>
+<h4>Professional Experience</h4>
+<div id="resume-experience"></div>
+<h4>Education</h4>
+<div id="education-list">
+</div>
+<h4>Case Studies</h4>
+<div id="resume-projects">
+</div>
+</div>
+<div>
+<h4>Skills</h4>
+<div id="resume-skills" class="resume-skill-list">
+</div>
+</div>
+</div>
+</article>
+<aside class="product-statement">
+<span class="eyebrow">QUALITY · PEOPLE · PROCESS</span>
+<h3>More than a score.</h3>
+<p>Continuous improvement that strengthens service delivery and customer experience.</p>
+<a class="button glass" href="#contact">Let’s talk ↗</a>
+</aside>
+</div>
+</section>
+<section id="journey" class="gutter chapter">
+<div class="section-label">PROFESSIONAL EXPERIENCE</div>
+<h2>Career Journey</h2>
+<div id="journey-tabs" role="tablist" aria-label="Journey seasons">
+</div>
+<article id="journey-panel" role="tabpanel">
+</article>
+</section>
+<section id="moments" class="gutter chapter">
+<div class="section-label">THE HIGHLIGHTS</div>
+<h2>Results &amp; Credentials</h2>
+<div id="milestone-grid" class="service-grid">
+</div>
+<div id="credential-list" class="chips">
+</div>
+</section>
+</div>
+<section id="contact" class="gutter chapter contact">
+<span class="eyebrow">OPEN TO NEW OPPORTUNITIES</span>
+<h2>LET’S<br>CONNECT.</h2>
+<p id="contact-name">
+</p>
+<div id="contact-links" class="actions">
+</div>
+<div class="actions">
+<button id="replay" class="secondary">Replay opening ↺</button>
+<a id="portrait-switch" hidden>
+</a>
+</div>
+</section>
+</main>
+<footer class="gutter">
+<span id="copyright">
+</span>
+<span>Community template by Ameer Hamza · MIT licensed</span>
+</footer>
+<dialog id="project-dialog">
+<button type="button" class="close" aria-label="Close project">×</button>
+<div class="section-label" id="project-category">
+</div>
+<h2 id="project-title">
+</h2>
+<p id="project-description">
+</p>
+<div id="project-stack" class="chips">
+</div>
+<ul id="project-features">
+</ul>
+<div id="project-links" class="actions">
+</div>
+</dialog>
+<dialog id="intro-dialog">
+<button type="button" class="close" aria-label="Close intro">×</button>
+<span class="eyebrow">THE HIGHLIGHT REEL</span>
+<div id="slide-count">
+</div>
+<h2 id="slide-title">
+</h2>
+<p id="slide-text">
+</p>
+<div class="actions">
+<button id="slide-prev" aria-label="Previous slide">←</button>
+<button id="slide-pause">Pause</button>
+<button id="slide-next" aria-label="Next slide">→</button>
+</div>
+</dialog>
+<noscript>This portfolio needs JavaScript. Enable it to explore the content.</noscript>
+</body>
+</html>
