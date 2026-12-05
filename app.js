@@ -53,14 +53,13 @@
     const btn=$('connect-submit'),status=$('connect-status');if(btn.disabled)return;
     const payload=new FormData(connectForm);btn.disabled=true;btn.textContent='Sending…';status.textContent='';status.dataset.state='';
     try{const response=await fetch(connectForm.action,{method:'POST',body:payload,headers:{Accept:'application/json'}});if(!response.ok)throw new Error('Submission not accepted');const result=await response.json();if(result.ok===false||result.errors?.length)throw new Error('Submission not accepted');connectForm.reset();status.dataset.state='success';status.textContent='Thank you! Your message was sent. I’ll be in touch.'}
-    catch{status.dataset.state='error';status.textContent='I couldn’t confirm delivery. Please try again or use the email or LinkedIn links below.'}
+    catch{status.dataset.state='error';status.textContent='I couldn’t confirm delivery. Please try again or use the email or LinkedIn links above.'}
     finally{btn.disabled=false;btn.textContent="Let's Connect"}
   });
   const chapters=[['about','About Me'],['services','Expertise'],['work','Case Studies'],['journey','Career Journey'],['moments','Results & Credentials'],['contact','Connect']];chapters.filter(([id])=>!$(id).hidden).forEach(([id,name],i)=>{const a=make('a');a.href='#'+id;a.dataset.section=id;a.append(make('span','EPISODE '+String(i+1).padStart(2,'0')),make('b',name));$('chapter-links').append(a)});
-  const open=$('opening'),profiles=$('profiles');let opener;
+  const open=$('opening'),profiles=$('profiles');
   function stage(which){document.querySelectorAll('header,main,footer').forEach(el=>el.inert=which!=='home');open.hidden=which!=='opening';profiles.hidden=which!=='profiles';document.body.style.overflow=which==='home'?'':'hidden';if(which==='profiles')profiles.querySelector('button').focus()}
   document.querySelector('.skip-intro').onclick=()=>stage('profiles');document.querySelector('.play-start').onclick=()=>stage('profiles');
-  $('replay').onclick=()=>{opener=document.activeElement;stage('opening');open.querySelector('.skip-intro').focus()};
   const orders={main:['about','services','work','journey','moments'],recruiter:['work','about','journey','services','moments'],developer:['work','services','about','journey','moments'],creative:['journey','work','about','moments','services']};
   document.querySelectorAll('[data-profile]').forEach(b=>b.onclick=()=>{stage('home');const target={main:'top',developer:'work',creative:'services',recruiter:'profile'}[b.dataset.profile];document.getElementById(target).scrollIntoView({behavior:reduced?'instant':'smooth'});(b.dataset.profile==='recruiter'?$('profile-resume-link'):$('play-intro')).focus({preventScroll:true})});stage('opening');
   document.addEventListener('keydown',e=>{if(!open.hidden&&(e.key==='Enter'||e.key==='Escape')){e.preventDefault();stage('profiles')}else if(!profiles.hidden&&e.key==='Escape'){stage('home');$('play-intro').focus()}});
